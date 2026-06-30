@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BurgerHot — Sabor Extremo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== OVERLAY ===== -->
+    <!-- Fondo de ruido general de la página -->
+    <div class="noise-overlay"></div>
+
+    <!-- ===== HEADER ===== -->
+    <!-- Barra superior con logo, búsqueda y acciones -->
+    <header class="header" id="header">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx="20" cy="20" r="20" fill="#E8111A" />
+              <path
+                d="M8 16h24M9 20h22M10 24h20"
+                stroke="#fff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M12 16c0-4.4 3.6-8 8-8s8 3.6 8 8"
+                fill="#fff"
+                fill-opacity="0.15"
+              />
+            </svg>
+          </div>
+          <span class="logo-text">BURGER<em>HOT</em></span>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+            <circle
+              cx="8.5"
+              cy="8.5"
+              r="5.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M15 15l-3-3"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Buscar combos, promos..."
+          />
+        </div>
+
+        <nav class="nav">
+          <button class="nav-btn" id="btnCuenta" aria-label="Cuenta">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle
+                cx="12"
+                cy="8"
+                r="4"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M4 20c0-4 3.6-7 8-7s8 3 8 7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Cuenta</span>
+          </button>
+          <button
+            class="nav-btn nav-carrito-btn"
+            id="btnCanasta"
+            aria-label="Canasta"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <line
+                x1="3"
+                y1="6"
+                x2="21"
+                y2="6"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M16 10a4 4 0 01-8 0"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+            </svg>
+            <span>Canasta</span>
+            <span class="badge" id="contador">0</span>
+          </button>
+          <button
+            class="nav-btn promo-btn"
+            id="btnPromos"
+            aria-label="Promociones"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Promos</span>
+          </button>
+          <!-- Toggle modo claro/oscuro -->
+          <button class="nav-btn icon-only" id="btnTema" aria-label="Cambiar tema">
+            <svg id="iconaSol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="iconaLuna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </button>
+
+          <button
+            class="nav-btn icon-only"
+            id="navOpciones"
+            aria-label="Opciones"
+          >
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="5" cy="12" r="1.5" fill="currentColor" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              <circle cx="19" cy="12" r="1.5" fill="currentColor" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MENU DESPLEGABLE -->
+    <!-- Menú secundario que abre opciones como pedidos, cupones y cerrar sesión -->
+    <div id="menuOpciones" class="dropdown-menu">
+      <div class="dropdown-header">Menú</div>
+      <a href="#" data-menu-action="orders">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path
+            d="M5 4h10a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M7 8h6M7 11h4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Mis pedidos
+      </a>
+      <a href="#" data-menu-action="coupons">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path
+            d="M3 7a1 1 0 011-1h12a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V7z"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+          <path
+            d="M8 10h4"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Cupones
+      </a>
+      <a href="#" data-menu-action="promotions">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path
+            d="M10 2l1.9 5.8H18l-4.9 3.6 1.9 5.8L10 13.6 5 17.2l1.9-5.8L2 7.8h6.1L10 2z"
+            stroke="currentColor"
+            stroke-width="1.2"
+          />
+        </svg>
+        Promociones
+      </a>
+      <div class="dropdown-divider"></div>
+      <a href="#" data-menu-action="logout" class="logout-link">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path
+            d="M13 10H4M13 10l-3-3M13 10l-3 3"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M9 6V5a2 2 0 012-2h4a2 2 0 012 2v10a2 2 0 01-2 2h-4a2 2 0 01-2-2v-1"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        Cerrar sesión
+      </a>
+    </div>
+
+    <main>
+      <!-- ===== MAIN ===== -->
+      <!-- Contenedor principal: hero, categorías y productos -->
+
+      <!-- ===== CARRUSEL HERO ===== -->
+      <!-- Carrusel de 3 promociones con navegación y auto-play -->
+      <section class="hero-carousel" id="heroCarousel">
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1: Oferta del día 50% -->
+          <div class="carousel-slide">
+            <img src="images/combo3.png" alt="50% de Descuento — Oferta del día" class="carousel-img" />
+            <div class="carousel-overlay">
+              <button class="carousel-cta" onclick="document.getElementById('btnCanasta').click()">
+                Pedir ahora →
+              </button>
+            </div>
+          </div>
+          <!-- Slide 2: Promociones de Hamburguesas -->
+          <div class="carousel-slide">
+            <img src="images/combo2.png" alt="Promociones de Hamburguesas" class="carousel-img" />
+            <div class="carousel-overlay">
+              <button class="carousel-cta" onclick="document.getElementById('btnCanasta').click()">
+                Ordena ya →
+              </button>
+            </div>
+          </div>
+          <!-- Slide 3: Drink Upgrade -->
+          <div class="carousel-slide">
+            <img src="images/combo1.png" alt="Drink Upgrade — Agranda tu gaseosa" class="carousel-img" />
+            <div class="carousel-overlay">
+              <button class="carousel-cta" onclick="document.getElementById('btnCanasta').click()">
+                Pide aquí →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de navegación -->
+        <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <!-- Indicadores (dots) -->
+        <div class="carousel-dots" id="carouselDots">
+          <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+          <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+          <button class="carousel-dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+      </section>
+
+      <!-- ===== CATEGORÍAS ===== -->
+      <!-- Botones de filtro para mostrar solo ciertas categorías -->
+      <section class="categorias">
+        <button class="cat-btn active" data-cat="all">Todo</button>
+        <button class="cat-btn" data-cat="burgers">🍔 Burgers</button>
+        <button class="cat-btn" data-cat="combos">🎁 Combos</button>
+        <button class="cat-btn" data-cat="sides">🍟 Acompañamientos</button>
+        <button class="cat-btn" data-cat="veggie">🥗 Veggie</button>
+      </section>
+
+      <!-- ===== PRODUCTOS ===== -->
+      <!-- Lista de tarjetas de productos y promociones -->
+      <section class="productos" id="productos">
+        <div class="section-header">
+          <h2 class="section-title">PROMOS EXCLUSIVAS</h2>
+          <span class="section-count" id="sectionCount">8 productos</span>
+        </div>
+        <div class="productos-grid" id="productosGrid">
+          <!-- PRODUCT CARD: Dúo STACKER® (Combo para compartir) -->
+          <div class="card" data-cat="combos">
+            <div class="card-badge">-46%</div>
+            <div class="card-img-wrap">
+              <img src="images/stakero.png" alt="Dúo STACKER®" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Dúo STACKER®</h3>
+              <p class="card-desc">
+                2 Stacker® Simple y 2 Papas Jr, perfecto para compartir.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 48.60</span>
+                <span class="cur-price">S/ 25.90</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 25.90</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Dúo STACKER®">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT CARD: Hot BBQ (Hamburguesa doble BBQ) -->
+          <div class="card" data-cat="burgers">
+            <div class="card-badge">-30%</div>
+            <div class="card-img-wrap">
+              <img src="images/BBQ.png" alt="Hot BBQ" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Hot BBQ</h3>
+              <p class="card-desc">
+                Hamburguesa doble con salsa BBQ y papas a la francesa.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 35.00</span>
+                <span class="cur-price">S/ 24.50</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 24.50</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Hot BBQ">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT CARD: Cheese Burger (Hamburguesa clásica) -->
+          <div class="card" data-cat="burgers">
+            <div class="card-badge">-40%</div>
+            <div class="card-img-wrap">
+              <img
+                src="images/CHEES.png"
+                alt="Cheese Burger"
+                loading="lazy"
+              />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Cheese Burger</h3>
+              <p class="card-desc">
+                Clásica con doble queso, cebolla caramelizada y pan dorado.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 30.00</span>
+                <span class="cur-price">S/ 18.00</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 18.00</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Cheese Burger">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT CARD: Pollo Crunch (Burger de pollo) -->
+          <div class="card" data-cat="burgers">
+            <div class="card-badge">-35%</div>
+            <div class="card-img-wrap">
+              <img src="images/pollocrunch.png" alt="Pollo Crunch" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Pollo Crunch</h3>
+              <p class="card-desc">
+                Crunchy chicken con lechuga fresca y aderezo especial.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 34.00</span>
+                <span class="cur-price">S/ 22.10</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 22.10</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Pollo Crunch">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT CARD: Veggie Hot (Opción vegetariana) -->
+          <div class="card" data-cat="veggie">
+            <div class="card-badge">-25%</div>
+            <div class="card-img-wrap">
+              <img src="images/Veggie.png" alt="Veggie Hot" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Veggie Hot</h3>
+              <p class="card-desc">
+                Opción vegetariana con extras y pan artesanal.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 25.00</span>
+                <span class="cur-price">S/ 18.75</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 18.75</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Veggie Hot">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT CARD: Combo Deluxe (Promo premium) -->
+          <div class="card" data-cat="combos">
+            <div class="card-badge best">-50%</div>
+            <div class="card-img-wrap">
+              <img src="images/deluxe.png" alt="Combo Deluxe" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Sandwich Deluxe</h3>
+              <p class="card-desc">
+                Burger premium con papas criollas y refresco grande.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 60.00</span>
+                <span class="cur-price">S/ 30.00</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 30.00</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Combo Deluxe">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT CARD: Mega Cheese (Hamburguesa triple) -->
+          <div class="card" data-cat="burgers">
+            <div class="card-badge">-38%</div>
+            <div class="card-img-wrap">
+              <img src="images/burger1.png" alt="Mega Cheese" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Mega Cheese</h3>
+              <p class="card-desc">
+                Triple queso, doble carne y salsa especial a tu gusto.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 42.00</span>
+                <span class="cur-price">S/ 26.00</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 26.00</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Mega Cheese">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRODUCT CARD: Papas XXL (Acompañamiento) -->
+          <div class="card" data-cat="sides">
+            <div class="card-badge">-28%</div>
+            <div class="card-img-wrap">
+              <img src="images/xxl.png" alt="Papas XXL" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Papas XXL</h3>
+              <p class="card-desc">
+                Porción gigante de papas doradas con salsa de regalo.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 22.00</span>
+                <span class="cur-price">S/ 15.80</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 15.80</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Papas XXL">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <!-- PRODUCT CARD: Gaseosa (Acompañamiento) -->
+          <div class="card" data-cat="sides">
+            <div class="card-badge">-28%</div>
+            <div class="card-img-wrap">
+              <img src="images/gaseosa.png" alt="Gaseosa" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Gaseosa</h3>
+              <p class="card-desc">
+                Porción gigante de gaseosa con hielo
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 10.00</span>
+                <span class="cur-price">S/ 5.90</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 5.90</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Gaseosa">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <!-- PRODUCT CARD: sroscebolla (Acompañamiento) -->
+           <div class="card" data-cat="sides">
+            <div class="card-badge">-28%</div>
+            <div class="card-img-wrap">
+              <img src="images/ARO.png" alt="Aros de Cebolla" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Aros de Cebolla</h3>
+              <p class="card-desc">
+                Porción gigante de aros de cebolla crujientes con salsa de regalo.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 10.00</span>
+                <span class="cur-price">S/ 5.90</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 5.90</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Aros de Cebolla">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <!-- PRODUCT CARD: helado (Acompañamiento) -->
+          <div class="card" data-cat="sides">
+            <div class="card-badge">-28%</div>
+            <div class="card-img-wrap">
+              <img src="images/helado.png" alt="Helado" loading="lazy" />
+              <div class="card-img-overlay"></div>
+            </div>
+            <div class="card-body">
+              <h3>Helado</h3>
+              <p class="card-desc">
+                Porción gigante de helado con salsa de regalo.
+              </p>
+              <div class="card-pricing">
+                <span class="old-price">S/ 22.00</span>
+                <span class="cur-price">S/ 15.80</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="price-info">
+                <span>Precio</span>
+                <strong>S/ 15.80</strong>
+              </div>
+              <button class="btn-add" aria-label="Agregar Helado">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 4v12M4 10h12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== CARRITO LATERAL ===== -->
+    <!-- Panel de carrito con los productos agregados -->
+    <aside id="carrito" class="cart-panel" aria-hidden="true">
+      <div class="cart-header">
+        <h3>Tu Canasta</h3>
+        <button
+          class="cart-close"
+          id="btnCerrarCarrito"
+          aria-label="Cerrar carrito"
+        >
+          <svg viewBox="0 0 20 20" fill="none">
+            <path
+              d="M5 5l10 10M15 5L5 15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+      <ul id="listaCarrito" class="cart-list"></ul>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong>S/ <span id="total">0.00</span></strong>
+        </div>
+        <button id="vaciar" class="btn-vaciar">Vaciar canasta</button>
+        <button id="realizarPago" class="btn-pagar">Proceder al pago →</button>
+      </div>
+    </aside>
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+
+    <!-- ===== TOAST ===== -->
+    <!-- Mensajes breves que aparecen y desaparecen -->
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <!-- ===== MODAL CUENTA ===== -->
+    <!-- Ventana modal de inicio de sesión / registro -->
+    <div id="modalCuenta" class="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-close" id="btnCerrarModal" aria-label="Cerrar">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path
+              d="M5 5l10 10M15 5L5 15"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div class="modal-logo">
+          <div class="modal-logo-icon">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="20" fill="#E8111A" />
+              <path
+                d="M8 16h24M9 20h22M10 24h20"
+                stroke="#fff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <span class="modal-logo-text">BURGER<em>HOT</em></span>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-tab="login">
+            Iniciar sesión
+          </button>
+          <button class="tab-btn" data-tab="register">Crear cuenta</button>
+        </div>
+
+        <!-- LOGIN -->
+        <div class="tab-content active" id="tabLogin">
+          <form id="formIniciarSesion">
+            <div class="field">
+              <label>Correo electrónico</label>
+              <input
+                type="email"
+                id="loginCorreo"
+                placeholder="hola@ejemplo.com"
+                required
+              />
+            </div>
+            <div class="field">
+              <label>Contraseña</label>
+              <div class="pass-wrap">
+                <input
+                  type="password"
+                  id="loginContrasena"
+                  placeholder="••••••••"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pass"
+                  id="togglePass"
+                  aria-label="Mostrar contraseña"
+                >
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                    />
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="2.5"
+                      stroke="currentColor"
+                      stroke-width="1.3"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="recordarContrasena" />
+                <span class="checkmark-box"></span>
+                Recordar contraseña
+              </label>
+              <a href="#" class="link-forgot">¿Olvidaste tu contraseña?</a>
+            </div>
+            <button type="submit" class="btn-primary">Iniciar sesión</button>
+          </form>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="tab-content" id="tabRegister">
+          <div class="beneficios">
+            <div class="beneficio">
+              <span class="check">✓</span>Compra más rápido
+            </div>
+            <div class="beneficio">
+              <span class="check">✓</span>Accede a descuentos exclusivos
+            </div>
+            <div class="beneficio">
+              <span class="check">✓</span>Historial de pedidos
+            </div>
+            <div class="beneficio">
+              <span class="check">✓</span>Cupones personalizados
+            </div>
+          </div>
+          <button id="btnCrearCuenta" class="btn-primary">
+            Crear mi cuenta
+          </button>
+        </div>
+      </div>
+      
+    </div>
+    <footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="#E8111A"/>
+          <path d="M8 16h24M9 20h22M10 24h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M12 16c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="#fff" fill-opacity="0.15"/>
+        </svg>
+        <span class="footer-logo-text">BURGER<em>HOT</em></span>
+      </div>
+      <p class="footer-tagline">Hamburguesas de Calidad Superior.<br>Grandeza en Cada Bocado.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.74a4.85 4.85 0 01-1-.05z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-col-title">Menú</h4>
+      <ul class="footer-links">
+        <li><a href="#">🍔 Burgers Clásicas</a></li>
+        <li><a href="#">🔥 Combos Hot</a></li>
+        <li><a href="#">🍟 Acompañamientos</a></li>
+        <li><a href="#">🥗 Opciones Veggie</a></li>
+        <li><a href="#">🥤 Bebidas</a></li>
+        <li><a href="#">🎁 Promociones</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-col-title">Información</h4>
+      <ul class="footer-links">
+        <li><a href="#">Sobre Nosotros</a></li>
+        <li><a href="#">Trabaja con Nosotros</a></li>
+        <li><a href="#">Franquicias</a></li>
+        <li><a href="#">Términos y Condiciones</a></li>
+        <li><a href="#">Política de Privacidad</a></li>
+        <li><a href="#">Libro de Reclamaciones</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 class="footer-col-title">Contacto</h4>
+      <ul class="footer-contact">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Pucallpa, Ucayali — Perú</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.13 1.18 2 2 0 012.11 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+51 961 234 567</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>hola@burgerhot.com</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Lun – Dom: 11:00 am – 11:00 pm</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p>© 2026 <strong>BurgerHot</strong>. Todos los derechos reservados.</p>
+      <p class="footer-bottom-right">Hecho con 🔥 en Perú · 100% Ingredientes Naturales</p>
+    </div>
+  </div>
+</footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
